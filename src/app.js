@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const authRoutes = require("./routes/authRoutes");
 const gameRoutes = require("./routes/gameRoutes");
@@ -37,6 +38,7 @@ app.use((req, res, next) => {
 
 app.use(express.json({ limit: '10mb' })); // Parse JSON bodies
 app.use(express.urlencoded({ extended: true, limit: '10mb' })); // Parse URL-encoded bodies
+app.use(express.static('public')); // Serve static files from public directory
 app.use(cors()); // Then handle CORS
 
 // Debug middleware to log requests
@@ -46,6 +48,11 @@ app.use((req, res, next) => {
   console.log('Body:', req.body);
   console.log('---');
   next();
+});
+
+// Home page route
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
 app.use("/api/auth", authRoutes);
